@@ -158,7 +158,7 @@ public ExampleRecipe fromNetwork(FriendlyByteBuf buf) {
 @Override
 public ExampleRecipe toNetwork(FriendlyByteBuf buf, ExampleRecipe recipe) {
    buf.writeEnum(recipe.getRecipeBookCategory());
-   // ... [other network decoding]
+   // ... [other network encoding]
 }
 ```
 

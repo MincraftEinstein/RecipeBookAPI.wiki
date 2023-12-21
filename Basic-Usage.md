@@ -108,6 +108,22 @@ public class ExampleRecipeBookComponent {
 }
 ```
 
+You can also set the filter button textures here by overriding `initFilterButtonTextures()` and calling `filterButton.initTextureValues()` like so:
+
+```java
+private static final WidgetSprites FILTER_SPRITES = new WidgetSprites(
+   new ResourceLocation("recipe_book/example_menu/filter_enabled"),
+   new ResourceLocation("recipe_book/example_menu/filter_disabled"),
+   new ResourceLocation("recipe_book/example_menu/filter_enabled_highlighted"),
+   new ResourceLocation("recipe_book/example_menu/filter_disabled_highlighted"),
+);
+
+@Override
+protected void initFilterButtonTextuers() {
+   filterButton.initTextureValue(FILTER_SPRITES);
+}
+```
+
 ## Container Screens
 For container screens that use the default vanilla container screen size (176 x 166), RecipeBook API provides a simple screen implementation called `SimpleRecipeBookScreen` for quickly adding recipe book support to your screens. It also comes with some methods for customizing the recipe book button if your screen has a different style than vanilla Minecraft
 

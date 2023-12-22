@@ -81,7 +81,7 @@ A Recipe Book Component is the menu box on the screen to the left of the invento
 
 Here is an example of how the `setupGhostRecipe()` could be implemented
 ```java
-public class ExampleRecipeBookComponent {
+public class ExampleRecipeBookComponent extends RecipeBookComponet {
 
     @Override
     public void setupGhostRecipe(RecipeHolder<?> holder, List<Slot> slots) {
@@ -108,8 +108,7 @@ public class ExampleRecipeBookComponent {
 }
 ```
 
-You can also set the filter button textures here by overriding `initFilterButtonTextures()` and calling `filterButton.initTextureValues()` like so:
-
+You can also set the filter button texture sprites and tooltip here. To set the tooltip override `getRecipeFilterName()`. To set the texture sprites override `initFilterButtonTextures()` and call `filterButton.initTextureValues()` like so:
 ```java
 private static final WidgetSprites FILTER_SPRITES = new WidgetSprites(
    new ResourceLocation("recipe_book/example_menu/filter_enabled"),

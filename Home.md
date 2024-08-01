@@ -26,7 +26,7 @@ Provides a simple-to-use API for Fabric and NeoForge to create recipe book suppo
 | Potion's Recipe Book          | ⚠ | N/A |
 | [Let's Do] API                | ✔ | ⚠ |
 
-\* Not compatible with [custom context menu options](https://github.com/MincraftEinstein/RecipeBookAPI/wiki/Advanced-Usage#custom-recipe-context-menu-options). Fully compatible otherwise
+\* Not compatible with [[Advanced-Usage#custom-recipe-context-menu-options]]. Fully compatible otherwise
 
 # Getting Started
 Note: This wiki will be using `moj` mappings

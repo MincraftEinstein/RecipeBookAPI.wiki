@@ -7,8 +7,6 @@ public class ExampleRecipeBook {
 }
 ```
 
-If you are using Forge, you will also need to add `RecipeBookAPIForge.registerRecipeBooks(ExampleMod.MOD_ID, modEventBus)` to your mod constructor for your custom recipe books to load.
-
 ## Recipe Book Categories
 
 Categories are the tabs along the side of the recipe book in the game. Categories are created by making a new value in an enum that implements the `RecipeBookCategoryEnum` interface.
@@ -108,19 +106,27 @@ public class ExampleRecipeBookComponent extends RecipeBookComponet {
 }
 ```
 
-You can also set the filter button texture sprites and tooltip here. To set the tooltip override `getRecipeFilterName()`. To set the texture sprites override `initFilterButtonTextures()` and call `filterButton.initTextureValues()` like so:
+You can also set the filter button texture sprites and tooltip here. To set the tooltip override `getRecipeFilterName()`. To set the texture sprites override `initFilterButtonTextures()` and call `filterButton.initTextureValues()`, like so:
+
 ```java
 private static final WidgetSprites FILTER_SPRITES = new WidgetSprites(
-   new ResourceLocation("recipe_book/example_menu/filter_enabled"),
-   new ResourceLocation("recipe_book/example_menu/filter_disabled"),
-   new ResourceLocation("recipe_book/example_menu/filter_enabled_highlighted"),
-   new ResourceLocation("recipe_book/example_menu/filter_disabled_highlighted"),
+   ResourceLocation.fromNamespaceAndPath(ExampleMod.MOD_ID, "recipe_book/example_menu/filter_enabled"),
+   ResourceLocation.fromNamespaceAndPath(ExampleMod.MOD_ID, "recipe_book/example_menu/filter_disabled"),
+   ResourceLocation.fromNamespaceAndPath(ExampleMod.MOD_ID, "recipe_book/example_menu/filter_enabled_highlighted"),
+   ResourceLocation.fromNamespaceAndPath(ExampleMod.MOD_ID, "recipe_book/example_menu/filter_disabled_highlighted")
 );
 
 @Override
 protected void initFilterButtonTextuers() {
    filterButton.initTextureValue(FILTER_SPRITES);
 }
+```
+
+For easier creation of filter button sprites, you can use `FilterButtonSpriteHelper.create()` to create the `WidgetSprites` for you. Doing so will append the '_enabled', '_disabled', '_enabled_highlighted', and '_disabled_highlighted' to the end of the provider `ResourceLocation` as well as prepend the 'recipe_book/'
+
+```java
+private static final WidgetSprites FILTER_SPRITES = FilterButtonSpriteHelper.create(
+   ResourceLocation.fromNamespaceAndPath(ExampleMod.MOD_ID, "example_menu/filter"));
 ```
 
 ## Container Screens
@@ -152,26 +158,33 @@ public enum ExampleRecipeBookCategories implements RecipeBookCategoryEnum {
 And adding it to your recipe serializer codec:
 
 ```java
-@Override
-public Codec<ExampleRecipe> codec() {
-   return RecordBuilder.create(instance -> instance.group(
+public static final MapCodec<ExampleRecipe> CODEC = RecordBuilder.mapCodec(instance -> instance.group(
       // ... [other serialization code]
       ExampleRecipeBookCategories.CODEC.fieldOf("category").orElse(ExampleRecipeBookCategories.EXAMPLE_CATEGORY).forGetter(recipe -> recipe.category)
    ).apply(instance, ExampleRecipe::new));
+
+@Override
+public MapCodec<ExampleRecipe> codec() {
+   return CODEC
 }
 ```
 
 And 2. to add our enum category to the network serializers.
 
 ```java
+private static final StreamCodec<RegistryFriendlyByteBuf, ExampleRecipe> STREAM_CODEC = StreamCodec.of(ExampleRecipeSerializer::toNetwork, ExampleRecipeSerializer::fromNetwork);
+
 @Override
-public ExampleRecipe fromNetwork(FriendlyByteBuf buf) {
+public StreamCodec<RegistryFriendlyByteBuf, ExampleRecipe> streamCodec() {
+   return STREAM_CODEC;
+}
+
+private static ExampleRecipe fromNetwork(RegistryFriendlyByteBuf buf) {
    ExampleRecipeCategories category = buf.readEnum(ExampleRecipeCategories.class);
    // ... [other network decoding]
 }
 
-@Override
-public ExampleRecipe toNetwork(FriendlyByteBuf buf, ExampleRecipe recipe) {
+private static ExampleRecipe toNetwork(RegistryFriendlyByteBuf buf, ExampleRecipe recipe) {
    buf.writeEnum(recipe.getRecipeBookCategory());
    // ... [other network encoding]
 }

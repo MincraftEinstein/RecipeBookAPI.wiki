@@ -1,3 +1,3 @@
-- [Home]
-- [Basic Usage]
-- [Advanced Useage]
+- [[Home]]
+- [[Basic Usage]]
+- [[Advanced Usage]]

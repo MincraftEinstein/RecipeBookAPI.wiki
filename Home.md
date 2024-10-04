@@ -52,8 +52,5 @@ dependencies {
    implementation("einstein.recipebook_api:RecipeBookAPI-common:${recipebook_api_version}")
 }
 ```
-For setup information visit [CurseMaven](https://www.cursemaven.com)
-
-Alternatively, you could use [Modrinth's Maven](https://docs.modrinth.com/maven)
 
 In your `gradle.properies` file add `recipebook_api_version=VERSION` and replace `VERSION` with the mod version `-` Minecraft version.
